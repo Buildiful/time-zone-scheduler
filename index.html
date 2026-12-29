@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-tool-slug="time-zone-scheduler" data-theme-default="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173954">
+  <meta name="description" content="Find a time that works across time zones. Compare local times, preferred hours, and New Year’s countdowns.">
+  <title>Time Zone Scheduler by Buildiful®</title>
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <script src="./js/theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./js/buildiful-analytics.js"
+    data-measurement-id="G-TG14RBXLTF"
+    data-tool-name="Time Zone Scheduler"
+    data-privacy-url="./privacy.html"
+    data-events="add_timezone,find_time,copy_time,export_calendar,new_year_view"></script>
+  <link rel="stylesheet" href="./scheduler.css">
+  <script type="module" src="./js/app.mjs"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-inner">
+        <a class="brand" href="https://buildiful.com/" aria-label="Buildiful® website">
+          <img src="./assets/buildiful-logo-white.png" alt="Buildiful®" width="2048" height="636">
+        </a>
+        <span class="divider" aria-hidden="true"></span>
+        <a class="tool-name" href="https://buildiful.github.io/time-zone-scheduler/" aria-current="page">Time Zone Scheduler</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" hidden></button>
+      </div>
+    </header>
+    <main class="main">
+      <section class="panel planning" aria-label="Proposed time">
+        <div class="field-grid">
+          <label>Reference zone<select id="reference"></select></label>
+          <label>Date<input id="date" type="date" min="2000-01-01" max="2099-12-31" required></label>
+          <label>Time<input id="time" type="time" step="60" required></label>
+          <label>Duration<select id="duration"><option value="15">15 min</option><option value="30">30 min</option><option value="60" selected>1 h</option><option value="90">1.5 h</option><option value="120">2 h</option><option value="180">3 h</option></select></label>
+        </div>
+        <div id="ambiguity" hidden><label>Occurrence <select id="occurrence"></select></label></div>
+        <div class="plan-actions">
+          <div class="button-group"><button id="previous" class="secondary square" aria-label="Previous day" title="Previous day">‹</button><button id="now" class="secondary">Now</button><button id="next" class="secondary square" aria-label="Next day" title="Next day">›</button></div>
+          <div class="button-group"><button id="copy" class="secondary">Copy time</button><button id="calendar" class="secondary">Calendar (.ics)</button></div>
+        </div>
+        <div id="notice" class="notice" role="status" hidden></div>
+      </section>
+
+      <details class="panel new-year" id="new-year">
+        <summary>New Year's Eve</summary>
+        <div class="new-year-content">
+          <div class="section-head"><label>Welcome <input id="year" type="number" min="2001" max="2099" step="1"></label><button id="world-cities" class="secondary">Add world cities</button></div>
+          <div id="world-status" class="notice" role="status" hidden></div>
+          <div id="midnights" class="midnights"></div>
+        </div>
+      </details>
+
+      <section class="availability panel" aria-labelledby="availability-title">
+        <div class="section-head"><div><h1 id="availability-title">Shared availability</h1><p id="match-status" class="match-status" aria-live="polite"></p></div><button id="find" type="button">Find a time</button></div>
+        <div class="timeline-legend"><span><i class="swatch free"></i>Preferred</span><span><i class="swatch unavailable"></i>Outside hours</span><span><i class="swatch selected"></i>Selected</span></div>
+        <div class="timeline-line">
+          <div class="timeline-caption" id="axis-caption">Reference time</div>
+          <div class="timeline-track"><div id="ticks" class="ticks" aria-hidden="true"></div><div id="shared-band" class="band shared-band" aria-hidden="true"></div><label class="sr-only" for="slot">Select a time on the reference day</label><input id="slot" type="range" min="0" max="47" value="0" step="1" aria-describedby="axis-caption"></div>
+        </div>
+        <div id="zones" class="zones"></div>
+        <details id="add-zone" class="add-zone">
+          <summary>+ Add time zone</summary>
+          <div class="search-panel">
+            <label class="sr-only" for="zone-search">Search cities or time zones</label>
+            <input id="zone-search" type="search" placeholder="Search cities or time zones" autocomplete="off">
+            <div id="zone-results" class="zone-results" aria-label="Matching time zones"></div>
+          </div>
+        </details>
+      </section>
+
+      <details class="help">
+        <summary>How to use</summary>
+        <p>Add time zones, choose a reference date and time, and set preferred hours for each location. Green sections show preferred hours; the shared row shows starts that fit the entire chosen duration. Select a section or use the slider, then copy the time or save a calendar event.</p>
+        <p>Preferred hours repeat daily. Overnight hours are supported; equal start and end times mean all day. All times use your browser's time-zone rules, including daylight saving time. Confirm future times if local rules change.</p>
+        <p>Open New Year's Eve to see when each location reaches January 1 in your reference zone. Select a countdown to schedule that instant.</p>
+      </details>
+      <noscript>JavaScript is required to calculate time zones.</noscript>
+    </main>
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Built by <a href="https://buildiful.com/">Buildiful®</a></span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://buildiful.github.io/">Buildiful® 365</a>
+          <a href="./privacy.html">Privacy</a>
+          <span>v1.0.0</span>
+        </nav>
+      </div>
+    </footer>
+  </div>
+  <div id="analyticsConsentRoot"></div>
+</body>
+</html>
